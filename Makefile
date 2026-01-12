@@ -11,7 +11,7 @@ all: dmenu stest
 .c.o:
 	$(CC) -c $(CFLAGS) $<
 
-config.h:
+config.h: FORCE
 	cp config.def.h $@
 
 $(OBJ): arg.h config.h config.mk drw.h
@@ -55,4 +55,4 @@ uninstall:
 		$(DESTDIR)$(MANPREFIX)/man1/dmenu.1\
 		$(DESTDIR)$(MANPREFIX)/man1/stest.1
 
-.PHONY: all clean dist install uninstall
+.PHONY: all clean dist install uninstall FORCE
